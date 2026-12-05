@@ -23,7 +23,8 @@ def hms(seconds):
     return f"{h:02d}:{m:02d}:{s:02d}"
 
 
-def build(out, now):
+def build(out, now, preview=False):
+    """preview=True : flux de test feed-preview.xml avec tous les épisodes, bloqué pour les annuaires."""
     with open(os.path.join(ROOT, "podcast.json"), encoding="utf-8") as f:
         p = json.load(f)
     base = p["site_url"].rstrip("/")
@@ -33,7 +34,7 @@ def build(out, now):
     published = []
     for ep in p["episodes"]:
         when = datetime.fromisoformat(ep["publish_at"])
-        if when > now:
+        if when > now and not preview:
             continue
         src = os.path.join(ROOT, ep["file"])
         shutil.copy(src, os.path.join(out, ep["file"]))
@@ -62,9 +63,9 @@ def build(out, now):
     feed = f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>{escape(p['title'])}</title>
+    <title>{escape(('[TEST] ' if preview else '') + p['title'])}</title>
     <link>{escape(base)}/</link>
-    <atom:link href="{escape(base)}/feed.xml" rel="self" type="application/rss+xml"/>
+    <atom:link href="{escape(base)}/{'feed-preview.xml' if preview else 'feed.xml'}" rel="self" type="application/rss+xml"/>
     <language>{p['language']}</language>
     <copyright>{escape(p['copyright'])}</copyright>
     <description>{escape(p['description'])}</description>
@@ -83,12 +84,14 @@ def build(out, now):
     </itunes:category>
     <itunes:explicit>{'true' if p['explicit'] else 'false'}</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-{chr(10).join(items)}
+{'    <itunes:block>Yes</itunes:block>' + chr(10) if preview else ''}{chr(10).join(items)}
   </channel>
 </rss>
 """
-    with open(os.path.join(out, "feed.xml"), "w", encoding="utf-8") as f:
+    with open(os.path.join(out, "feed-preview.xml" if preview else "feed.xml"), "w", encoding="utf-8") as f:
         f.write(feed)
+    if preview:
+        return [e["title"] for e in published]
 
     rows = "\n".join(
         f"<article><h2>{html.escape(e['title'])}</h2>"
@@ -122,3 +125,6 @@ if __name__ == "__main__":
     now = datetime.fromisoformat(a.now) if a.now else datetime.now(timezone.utc)
     titles = build(a.out, now)
     print(f"{len(titles)} épisode(s) publié(s) :", *titles, sep="\n- ")
+    # Flux de test (tous les épisodes, bloqué pour les annuaires) : à ouvrir dans une appli de podcast.
+    # L'index.html n'est pas réécrit : la page publique reste celle du flux officiel.
+    build(a.out, now, preview=True)
