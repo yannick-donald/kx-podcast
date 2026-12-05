@@ -50,11 +50,10 @@ def build(out, now, preview=False):
       <description>{escape(ep['description'])}</description>
       <itunes:summary>{escape(ep['description'])}</itunes:summary>
       <enclosure url="{escape(url)}" length="{ep['size']}" type="audio/mpeg"/>
-      <guid isPermaLink="false">kx-change-explique-ep{ep['number']:03d}</guid>
+      <guid isPermaLink="false">{ep.get('guid') or f"kx-change-explique-ep{ep['number']:03d}"}</guid>
       <pubDate>{format_datetime(ep['when'].astimezone(timezone.utc))}</pubDate>
       <itunes:duration>{hms(ep['duration_seconds'])}</itunes:duration>
-      <itunes:episode>{ep['number']}</itunes:episode>
-      <itunes:episodeType>full</itunes:episodeType>
+{f"      <itunes:episode>{ep['number']}</itunes:episode>{chr(10)}" if ep['number'] else ""}      <itunes:episodeType>{ep.get('type', 'full')}</itunes:episodeType>
       <itunes:explicit>{'true' if p['explicit'] else 'false'}</itunes:explicit>
       <itunes:image href="{escape(cover_url)}"/>
     </item>""")
