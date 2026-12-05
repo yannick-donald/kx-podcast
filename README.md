@@ -1,4 +1,4 @@
-# Le Change Expliqué — podcast KX
+# KX — Kong X Capital — podcast
 
 Pipeline de publication : chaque épisode est déposé à l'avance avec sa date. Une action GitHub
 reconstruit chaque matin le flux RSS et la page du podcast, et un épisode n'y apparaît qu'à sa
