@@ -1,0 +1,25 @@
+{
+  "site_url": "https://yannick-donald.github.io/kx-podcast",
+  "title": "Le Change Expliqué",
+  "subtitle": "Le risque de change pour les PME qui importent, sans jargon",
+  "description": "Chaque lundi, un épisode de 20 à 30 minutes pour comprendre et mesurer le risque de change quand on importe d'Asie depuis l'Afrique de l'Ouest : franc CFA, dollar, yuan, marges, trésorerie. Contenu pédagogique, pas un conseil financier. Un podcast de KX (Kong X Capital).",
+  "author": "Yannick Zirihi — KX",
+  "owner_name": "Yannick Zirihi",
+  "owner_email": "ydbatman225@gmail.com",
+  "language": "fr",
+  "category": "Business",
+  "subcategory": "Entrepreneurship",
+  "explicit": false,
+  "cover": "cover.jpg",
+  "copyright": "© 2027 KX — Kong X Capital",
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Ép. 1 — Le FCFA est fixe… mais seulement face à l'euro",
+      "file": "episodes/ep01.mp3",
+      "publish_at": "2027-01-04T07:00:00+01:00",
+      "duration_seconds": 1207,
+      "description": "Le franc CFA est arrimé à l'euro par une parité fixe de 655,957 FCFA pour 1 euro. Mais si vos fournisseurs vous facturent en dollars, votre coût en francs CFA bouge chaque jour. Dans cet épisode : le mécanisme de la parité, un cas chiffré sur une facture de 100 000 dollars (chiffres d'illustration), trois questions pour mesurer votre exposition et trois idées reçues.\n\nVous voulez faire le point sur vos flux en devises ? Envoyez « DIAGNOSTIC » en message privé sur LinkedIn.\n\nÉpisode lu par une voix de synthèse ; contenu écrit par Yannick Zirihi, fondateur de KX. Contenu pédagogique, pas un conseil financier."
+    }
+  ]
+}
