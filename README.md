@@ -28,6 +28,12 @@ tout seuls.
 
 Tester une date future : `python build_feed.py --out _site --now 2027-01-11T08:00:00+01:00`
 
+## Tester avant la sortie
+
+Le flux de test https://yannick-donald.github.io/kx-podcast/feed-preview.xml contient tous les
+épisodes, même programmés. Il est marqué `itunes:block` : Apple ne le référence pas.
+Ne jamais le soumettre à Spotify ou Apple : seul `feed.xml` est le flux officiel.
+
 ## Points d'attention
 
 - Le dépôt est public : un MP3 programmé reste téléchargeable depuis GitHub par quelqu'un qui
